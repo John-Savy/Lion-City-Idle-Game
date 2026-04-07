@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lion City Idle - Singapore Tycoon</title>
+    <meta name="description" content="Build your Singapore empire in this idle tycoon game. Start from a hawker stall and reach the heights of Marina Bay Sands!">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <div id="wealth-indicator">Wealth Rank: <span id="wealth-rank">Newcomer</span></div>
+        <header>
+            <div class="logo">
+                <span class="lion-icon">🦁</span>
+                <h1>Lion City <span class="highlight">Idle</span></h1>
+            </div>
+            <div id="stats-bar">
+                <div class="stat-item buff-indicator">
+                    <span class="label">Buffs</span>
+                    <div id="buff-hud" class="buff-hud"></div>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Lion Guard</span>
+                    <span id="auto-click-status" class="value">OFF</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Lion Spirit</span>
+                    <span id="prestige-count" class="value">0 ✨</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Current Funds</span>
+                    <span id="sgd-count" class="value">$0.00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Income / sec</span>
+                    <span id="sgd-per-sec" class="value">$0.00</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section id="clicker-section">
+                <div class="merlion-wrapper">
+                    <img id="clicker-btn" src="assets/merlion.png" alt="Merlion" title="Click to earn SGD!">
+                    <div class="particles" id="particles"></div>
+                </div>
+                <div class="click-info">
+                    <p>Click the Merlion to earn <span id="sgd-per-click">$1.00</span></p>
+                </div>
+            </section>
+
+            <section id="upgrades-section">
+                <div class="tabs-header">
+                    <button id="tab-landmarks" class="tab-btn active">Landmarks</button>
+                    <button id="tab-research" class="tab-btn">Research</button>
+                </div>
+                
+                <div id="landmarks-panel" class="tab-panel active">
+                    <div class="section-header">
+                        <h2>Singapore Landmarks</h2>
+                        <p>Expand your influence across the island</p>
+                    </div>
+                    <div id="upgrades-list" class="upgrades-grid">
+                        <!-- Landmarks in JS -->
+                    </div>
+                </div>
+
+                <div id="research-panel" class="tab-panel">
+                    <div class="section-header">
+                        <h2>Innovation Hub</h2>
+                        <p>Invest in futuristic research for permanent boosts</p>
+                    </div>
+                    <div id="research-list" class="upgrades-grid">
+                        <!-- Research in JS -->
+                    </div>
+                </div>
+
+                <div id="districts-panel" class="district-info-bar">
+                    <h3>District Synergies</h3>
+                    <div class="districts-flex">
+                        <div class="district-chip" id="dist-res">Residential: <span class="status">Inactive</span></div>
+                        <div class="district-chip" id="dist-tour">Tourism: <span class="status">Inactive</span></div>
+                        <div class="district-chip" id="dist-hub">Global Hub: <span class="status">Inactive</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Current Event Banner -->
+        <div id="event-banner" class="hidden">
+            <span class="event-icon">📢</span>
+            <div class="event-details">
+                <h4 id="event-title">Event Title</h4>
+                <p id="event-desc">Event Description</p>
+            </div>
+            <div id="event-timer">00:00</div>
+        </div>
+
+        <aside id="achievements-panel">
+            <h3>Progress</h3>
+            <div class="progress-bar-container">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="progress-text">0% to Singapore Hub</p>
+        </aside>
+
+        <footer id="game-footer">
+            <button id="prestige-btn" class="glass-btn accent">Ascend (Prestige)</button>
+            <button id="save-btn" class="glass-btn secondary">Save Progress</button>
+            <button id="reset-btn" class="glass-btn hazard">Reset Tycoon</button>
+        </footer>
+
+        <!-- Prestige Modal -->
+        <div id="prestige-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2> ✨ Ascend Your Empire ✨</h2>
+                <p>By ascending, you will reset all landmarks and current SGD. In return, you will gain <strong>Lion Spirit</strong>, which permanently boosts your income.</p>
+                <div class="prestige-calculation">
+                    <div>Points to gain: <span id="prestige-gain" class="highlight">0</span></div>
+                    <div class="bonus-info">New Bonus: <span id="prestige-bonus">+0%</span></div>
+                </div>
+                <div class="modal-actions">
+                    <button id="confirm-prestige-btn" class="glass-btn accent">Ascend Now</button>
+                    <button id="close-modal-btn" class="glass-btn secondary">Wait, not yet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="game.js"></script>
+</body>
+</html>
